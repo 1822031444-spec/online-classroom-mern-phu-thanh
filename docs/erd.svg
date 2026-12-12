@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820">
+  <defs>
+    <style>
+      .bg{fill:#f7f8fc}.box{fill:#fff;stroke:#d9deeb;stroke-width:2}.head{fill:#5b5bd6}.title{font:700 22px 'Segoe UI',Arial;fill:#fff}.field{font:16px 'Segoe UI',Arial;fill:#3e465a}.key{font-weight:700;fill:#5b5bd6}.line{stroke:#8d96ad;stroke-width:2.5;fill:none}.label{font:700 14px 'Segoe UI',Arial;fill:#6f7890}.caption{font:800 30px 'Segoe UI',Arial;fill:#182033}.sub{font:16px 'Segoe UI',Arial;fill:#6f7890}
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#8d96ad"/></marker>
+  </defs>
+  <rect class="bg" width="1400" height="820" rx="24"/>
+  <text class="caption" x="60" y="52">Lược đồ dữ liệu OnlineClassroomDB</text>
+  <text class="sub" x="60" y="80">Các collection chính và quan hệ tham chiếu trong MongoDB</text>
+
+  <g transform="translate(555 105)"><rect class="box" width="290" height="210" rx="14"/><path class="head" d="M14 0h262a14 14 0 0 1 14 14v45H0V14A14 14 0 0 1 14 0Z"/><text class="title" x="20" y="38">USERS</text><text class="field key" x="20" y="90">PK  _id: ObjectId</text><text class="field" x="20" y="120">name, email (unique)</text><text class="field" x="20" y="150">password (bcrypt hash)</text><text class="field" x="20" y="180">role, isLocked</text></g>
+  <g transform="translate(80 380)"><rect class="box" width="300" height="220" rx="14"/><path class="head" d="M14 0h272a14 14 0 0 1 14 14v45H0V14A14 14 0 0 1 14 0Z"/><text class="title" x="20" y="38">COURSES</text><text class="field key" x="20" y="90">PK  _id: ObjectId</text><text class="field" x="20" y="120">title, code (unique)</text><text class="field" x="20" y="150">FK  teacher → Users</text><text class="field" x="20" y="180">status, maxStudents</text><text class="field" x="20" y="207">schedule, coverColor</text></g>
+  <g transform="translate(550 400)"><rect class="box" width="300" height="200" rx="14"/><path class="head" d="M14 0h272a14 14 0 0 1 14 14v45H0V14A14 14 0 0 1 14 0Z"/><text class="title" x="20" y="38">ENROLLMENTS</text><text class="field key" x="20" y="90">PK  _id: ObjectId</text><text class="field" x="20" y="120">FK  student → Users</text><text class="field" x="20" y="150">FK  course → Courses</text><text class="field" x="20" y="180">status, enrolledAt</text></g>
+  <g transform="translate(1020 380)"><rect class="box" width="300" height="220" rx="14"/><path class="head" d="M14 0h272a14 14 0 0 1 14 14v45H0V14A14 14 0 0 1 14 0Z"/><text class="title" x="20" y="38">ASSIGNMENTS</text><text class="field key" x="20" y="90">PK  _id: ObjectId</text><text class="field" x="20" y="120">FK  course → Courses</text><text class="field" x="20" y="150">title, description</text><text class="field" x="20" y="180">dueDate, maxScore</text><text class="field" x="20" y="207">allowText, allowFile</text></g>
+  <g transform="translate(80 650)"><rect class="box" width="300" height="140" rx="14"/><path class="head" d="M14 0h272a14 14 0 0 1 14 14v45H0V14A14 14 0 0 1 14 0Z"/><text class="title" x="20" y="38">MATERIALS</text><text class="field" x="20" y="90">FK course, title, type</text><text class="field" x="20" y="120">content, url, fileName</text></g>
+  <g transform="translate(1020 650)"><rect class="box" width="300" height="140" rx="14"/><path class="head" d="M14 0h272a14 14 0 0 1 14 14v45H0V14A14 14 0 0 1 14 0Z"/><text class="title" x="20" y="38">SUBMISSIONS</text><text class="field" x="20" y="90">FK assignment, student</text><text class="field" x="20" y="120">text, fileUrl, score, feedback</text></g>
+
+  <path class="line" marker-end="url(#arrow)" d="M610 315 C500 350 420 390 380 430"/><text class="label" x="430" y="347">teaches 1:N</text>
+  <path class="line" marker-end="url(#arrow)" d="M680 315 L690 400"/><text class="label" x="704" y="365">enrolls 1:N</text>
+  <path class="line" marker-end="url(#arrow)" d="M380 500 L550 500"/><text class="label" x="430" y="485">has 1:N</text>
+  <path class="line" marker-end="url(#arrow)" d="M230 600 L230 650"/><text class="label" x="245" y="634">contains 1:N</text>
+  <path class="line" marker-end="url(#arrow)" d="M380 455 C650 330 850 330 1020 455"/><text class="label" x="660" y="338">contains 1:N</text>
+  <path class="line" marker-end="url(#arrow)" d="M1170 600 L1170 650"/><text class="label" x="1185" y="634">receives 1:N</text>
+  <path class="line" marker-end="url(#arrow)" d="M845 235 C1080 240 1210 350 1180 650"/><text class="label" x="1045" y="260">submits 1:N</text>
+</svg>
