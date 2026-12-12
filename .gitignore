@@ -1,0 +1,9 @@
+node_modules/
+.env
+*.log
+dist/
+server/uploads/*
+!server/uploads/.gitkeep
+docs/report-preview/
+.DS_Store
+Thumbs.db

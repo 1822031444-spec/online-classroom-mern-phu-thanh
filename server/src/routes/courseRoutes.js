@@ -1,0 +1,21 @@
+import { Router } from 'express';
+import { allowRoles, protect } from '../middleware/auth.js';
+import { upload } from '../middleware/upload.js';
+import { createCourse, deleteCourse, getCourse, listCourses, updateCourse } from '../controllers/courseController.js';
+import { courseStudents, enroll, myEnrollments } from '../controllers/enrollmentController.js';
+import { createMaterial } from '../controllers/materialController.js';
+import { createAssignment } from '../controllers/assignmentController.js';
+
+const router = Router();
+router.use(protect);
+router.get('/', listCourses);
+router.get('/enrollments/me', allowRoles('student'), myEnrollments);
+router.post('/', allowRoles('teacher', 'admin'), createCourse);
+router.get('/:id', getCourse);
+router.put('/:id', allowRoles('teacher', 'admin'), updateCourse);
+router.delete('/:id', allowRoles('teacher', 'admin'), deleteCourse);
+router.post('/:courseId/enroll', allowRoles('student'), enroll);
+router.get('/:courseId/students', allowRoles('teacher', 'admin'), courseStudents);
+router.post('/:courseId/materials', allowRoles('teacher', 'admin'), upload.single('file'), createMaterial);
+router.post('/:courseId/assignments', allowRoles('teacher', 'admin'), createAssignment);
+export default router;

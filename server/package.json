@@ -1,0 +1,28 @@
+{
+  "name": "online-classroom-api",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "demo": "cross-env USE_MEMORY_DB=true SEED_DATA=true node src/server.js",
+    "start": "node src/server.js",
+    "seed": "node src/seed.js",
+    "test": "cross-env NODE_ENV=test vitest run"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.0.1",
+    "morgan": "^1.10.1",
+    "multer": "^2.0.2"
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0",
+    "mongodb-memory-server": "^12.0.0",
+    "supertest": "^7.1.4",
+    "vitest": "^4.0.15"
+  }
+}
