@@ -266,7 +266,7 @@ p = doc.add_paragraph("MÔN: LẬP TRÌNH WEB (MERN STACK)")
 p.alignment = WD_ALIGN_PARAGRAPH.CENTER
 r = p.runs[0]; r.bold = True; r.font.name = "Times New Roman"; r.font.size = Pt(15); r.font.color.rgb = RGBColor.from_string(PURPLE)
 
-table = doc.add_table(rows=5, cols=2)
+table = doc.add_table(rows=6, cols=2)
 table.alignment = WD_TABLE_ALIGNMENT.CENTER
 table.autofit = False
 cover_rows = [
@@ -274,6 +274,7 @@ cover_rows = [
     ("Sinh viên 1", "Phạm Văn Đức Phú – 1822031444"),
     ("Sinh viên 2", "Đỗ Tuấn Thành – 1822031313"),
     ("Lớp", "22DTH6"),
+    ("Giảng viên", "Trần Sơn Hải"),
     ("GitHub", "github.com/1822031444-spec/online-classroom-mern-phu-thanh"),
 ]
 for i, (left, right) in enumerate(cover_rows):
@@ -282,7 +283,7 @@ for i, (left, right) in enumerate(cover_rows):
     shade(table.rows[i].cells[0], LIGHT)
     set_cell_text(table.rows[i].cells[0], left, True, PURPLE, 11)
     set_cell_text(table.rows[i].cells[1], right, False, DARK, 11)
-table.rows[4].cells[1].paragraphs[0].runs[0].font.size = Pt(9.5)
+table.rows[5].cells[1].paragraphs[0].runs[0].font.size = Pt(9.5)
 doc.add_paragraph("\n")
 p = doc.add_paragraph("ĐỒNG NAI, THÁNG 12 NĂM 2026")
 p.alignment = WD_ALIGN_PARAGRAPH.CENTER
